@@ -6,6 +6,7 @@ import EmployeeActions from "~/components/Employees/Actions";
 import { useState, useMemo } from "react";
 import { DEPARTMENTS } from "~/constants/departments";
 import {formatDate} from "~/utils/helpers";
+import Layout from "~/components/UI/Layout";
 
 export async function loader({ request }: { request: Request }) {
     const url = new URL(request.url);
@@ -105,42 +106,47 @@ export default function EmployeesPage() {
                                 : (employee.medias || {});
     }
 
+    const headerActions = (
+        <>
+            <Link
+                to="/employees/new"
+                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                New Employee
+            </Link>
+            <Link
+                to="/timesheets"
+                className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+                📋
+                Timesheets
+            </Link>
+        </>
+    );
+
+    const additionalFooterLinks = [
+
+    ];
+
     return (
-        <div className="min-h-screen bg-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                {/* Header with actions */}
-                <div className="mb-8">
-                    <div className="flex justify-between items-start">
-                        <div>
-                            <h1 className="text-3xl font-bold text-gray-900">Employees</h1>
-                            <p className="mt-2 text-gray-600">
-                                Manage your employees here. Total: {total} employees
-                            </p>
-                        </div>
-
-                        <div className="flex space-x-3">
-                            <Link
-                                to="/employees/new"
-                                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                            >
-                                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                                </svg>
-                                New Employee
-                            </Link>
-
-                            <Link
-                                to="/timesheets"
-                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                            >
-                                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                                </svg>
-                                Timesheets
-                            </Link>
-                        </div>
-                    </div>
-                </div>
+        <Layout
+            headerProps={{
+                title: "Employess",
+                subtitle: `Manage your employees here. Total: ${total} timesheets`,
+                breadcrumbItems: [],
+                actions: headerActions,
+                showBackButton: false
+            }}
+            footerProps={{
+                additionalLinks: additionalFooterLinks,
+                showQuickLinks: true
+            }}
+            className="max-w-6xl"
+        >
+            <div className="max-w-7xl mx-auto">
 
                 {/* Filtres et recherche */}
                 <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
@@ -475,6 +481,6 @@ export default function EmployeesPage() {
                     </div>
                 )}
             </div>
-        </div>
+        </Layout>
     );
 }
