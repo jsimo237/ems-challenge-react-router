@@ -17,17 +17,34 @@ DROP TABLE IF EXISTS timesheets;
 
 -- Create employees table
 CREATE TABLE employees (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name TEXT NULL
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   full_name TEXT NOT NULL,
+   email TEXT NOT NULL,
+   phone TEXT NULL,
+   job_title TEXT NULL,
+   salary DECIMAL(12,2) NULL,
+   department TEXT NULL,
+   birth_date DATE NULL,
+   address TEXT NULL,
+   start_date DATE NOT NULL,
+   end_date DATE NULL,
+   medias TEXT NULL, -- JSON pour stocker les fichiers (photo, CV, ID ...)
+   active BOOLEAN DEFAULT TRUE,
+   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     -- Rest of the fields
 );
 
 -- Create timesheets table
 CREATE TABLE timesheets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    -- Rest of the fields
+    note TEXT NULL,
     start_time DATETIME NOT NULL,
     end_time DATETIME NOT NULL,
     employee_id INTEGER NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    -- Rest of the fields
     FOREIGN KEY (employee_id) REFERENCES employees(id)
+
 );

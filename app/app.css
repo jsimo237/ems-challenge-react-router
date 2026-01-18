@@ -1,6 +1,5 @@
 /* Uncomment to enable TailwindCSS */
-
-/* @import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
@@ -9,17 +8,26 @@
 
 html,
 body {
-  @apply bg-white;
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: light;
-  }
 
-  @media (prefers-color-scheme: light) {
-    color-scheme: dark;
-  }
-} */
+  /*@media (prefers-color-scheme: dark) {*/
+  /*  color-scheme: light;*/
+  /*}*/
+
+  /*@media (prefers-color-scheme: light) {*/
+  /*  color-scheme: dark;*/
+  /*}*/
+}
 
 body {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+}
+
+button,a{
+  cursor: pointer !important;
 }
