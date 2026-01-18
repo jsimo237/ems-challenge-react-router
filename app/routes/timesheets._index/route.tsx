@@ -4,6 +4,7 @@ import { getDB } from "~/db/getDB";
 import TimesheetActions from "~/components/Timesheets/Actions";
 import CalendarView from "~/components/Timesheets/CalendarView";
 import { formatDate } from "~/utils/helpers";
+import Layout from "~/components/UI/Layout";
 
 export async function loader({ request }: { request: Request }) {
   const url = new URL(request.url);
@@ -103,42 +104,48 @@ export default function TimesheetsPage() {
     window.location.reload();
   }
 
+  const headerActions = (
+      <>
+        <Link
+            to="/timesheets/new"
+            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
+          <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          </svg>
+          New Timesheet
+        </Link>
+        <Link
+            to="/employees"
+            className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+        >
+          👥
+          Employees
+        </Link>
+      </>
+  );
+
+  const additionalFooterLinks = [
+
+  ];
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header with actions */}
-        <div className="mb-8">
-          <div className="flex justify-between items-start">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">Timesheets</h1>
-              <p className="mt-2 text-gray-600">
-                Manage your timesheets here. Total: {total} timesheets
-              </p>
-            </div>
+    <Layout
+        headerProps={{
+          title: "Timesheets",
+          subtitle: `Manage your timesheets here. Total: ${total} timesheets`,
+          breadcrumbItems: [
 
-            <div className="flex space-x-3">
-              <Link
-                to="/timesheets/new"
-                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                New Timesheet
-              </Link>
-
-              <Link
-                to="/employees"
-                className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-              >
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM6 20a9 9 0 0118 0v-2a9 9 0 00-9-9 9 9 0 00-9 9v2z" />
-                </svg>
-                Employees
-              </Link>
-            </div>
-          </div>
-        </div>
+          ],
+          actions: headerActions,
+          showBackButton: false
+        }}
+        footerProps={{
+          additionalLinks: additionalFooterLinks,
+          showQuickLinks: true
+        }}
+        className="max-w-6xl"
+    >
+      <div className="max-w-7xl mx-auto">
 
         {/* Filters and search */}
         <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
@@ -473,6 +480,6 @@ export default function TimesheetsPage() {
           </div>
         )}
       </div>
-    </div>
+    </Layout>
   );
 }
